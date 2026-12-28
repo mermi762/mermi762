@@ -55,6 +55,16 @@ def render(d):
         raw = get(f"https://cdn.discordapp.com/avatars/{u['id']}/{u['avatar']}.png?size=128", binary=True)
         avatar = base64.b64encode(raw).decode()
     title, sub, sub_color = describe(d)
+    art = ""
+    sp = d.get("spotify") if d.get("listening_to_spotify") else None
+    if sp and sp.get("album_art_url"):
+        try:
+            art = base64.b64encode(get(sp["album_art_url"], binary=True)).decode()
+        except Exception:
+            art = ""
+    right = (f'<clipPath id="al"><rect x="630" y="13" width="40" height="40" rx="6"/></clipPath>'
+             f'<image href="data:image/jpeg;base64,{art}" x="630" y="13" width="40" height="40" clip-path="url(#al)"/>'
+             if art else '')
     img = (f'<image href="data:image/png;base64,{avatar}" x="16" y="14" width="38" height="38" clip-path="url(#av)"/>'
            if avatar else '<circle cx="35" cy="33" r="19" fill="#5865f2"/>')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="690" height="66" viewBox="0 0 690 66">
@@ -64,7 +74,8 @@ def render(d):
 <circle cx="50" cy="48" r="7" fill="#161616"/><circle cx="50" cy="48" r="5" fill="{COLORS[status]}"/>
 <text x="68" y="29" font-family="{FONT}" font-size="14" font-weight="700" fill="#e6e6e6">{e(clip(name, 30))}<tspan font-weight="400" fill="#7d7d7d" font-size="12">  @{e(u["username"])}</tspan></text>
 <text x="68" y="48" font-family="{FONT}" font-size="12" fill="{sub_color}">{e(clip(title, 40))}<tspan fill="#8a8a8a">  ·  {e(clip(sub, 60))}</tspan></text>
-<g transform="translate(655 33)" fill="none" stroke="#cfcfcf" stroke-width="2.4" stroke-linecap="round">
+{right}
+<g transform="translate(655 33)" fill="none" display="{'none' if art else 'inline'}" stroke="#cfcfcf" stroke-width="2.4" stroke-linecap="round">
   <circle r="12" stroke="#2f2f2f" stroke-width="3"/>
   <path d="M0 -12 A12 12 0 0 1 12 0" stroke-width="3"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2.4s" repeatCount="indefinite"/></path>
 </g>

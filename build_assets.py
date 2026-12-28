@@ -10,12 +10,12 @@ CONFIG = {
     "title": "Software Developer",
     "tagline": "Building clean, fast and reliable software.",
     "initial": "m",
-    "tech": [  # (etiket, kısa yazı, renk, yazı rengi)
-        ("HTML", "H5", "#e34f26", "#fff"), ("CSS", "C3", "#1572b6", "#fff"),
-        ("JavaScript", "JS", "#f7df1e", "#111"), ("TypeScript", "TS", "#3178c6", "#fff"),
-        ("Node.js", "N", "#3c873a", "#fff"), ("Python", "Py", "#3776ab", "#ffd43b"),
-        ("React", "Re", "#20232a", "#61dafb"), ("Docker", "Dk", "#2496ed", "#fff"),
-        ("Git", "Gt", "#f05032", "#fff"),
+    "tech": [  # (etiket, icons/ dosya adı, boyama rengi; None = ikonun kendi renkleri)
+        ("HTML", "html5", "#E34F26"), ("CSS", "css3", "#1572B6"),
+        ("JavaScript", "javascript", "#F7DF1E"), ("TypeScript", "typescript", "#3178C6"),
+        ("Node.js", "nodejs", "#339933"), ("Python", "python", None),
+        ("React", "react", None), ("Docker", "docker", "#2496ED"),
+        ("Git", "git", None),
     ],
     "cards": [  # dosya, başlık, alt metin, simge harfi, vurgu rengi
         ("github", "GitHub", "Follow me on GitHub!", "G", "#e6edf3"),
@@ -84,18 +84,25 @@ def section(name, label):
 <line x1="0" y1="30" x2="690" y2="30" stroke="#2a2a2a"/>''', 690, 34)
 
 
+def icon(name, color=None):
+    """icons/<name>.svg (Devicon) içeriğini döndürür; renk verilirse tek renge boyar."""
+    import re
+    svg = (Path(__file__).parent / "icons" / f"{name}.svg").read_text(encoding="utf-8")
+    inner = re.sub(r"^<svg[^>]*>|</svg>\s*$", "", svg.strip())
+    return f'<g fill="{color}">{inner}</g>' if color else inner
+
+
 def tech():
-    step, items = 140, CONFIG["tech"]
+    step, items = 150, CONFIG["tech"]
     total = step * len(items)
 
     def group(offset):
         out = []
-        for i, (label, short, bg, fg) in enumerate(items):
+        for i, (label, name, color) in enumerate(items):
             x = offset + i * step
             out.append(
-                f'<rect x="{x}" y="14" width="28" height="28" rx="6" fill="{bg}" stroke="#333"/>'
-                f'<text x="{x+14}" y="33" text-anchor="middle" font-family="{FONT}" font-size="12" font-weight="800" fill="{fg}">{e(short)}</text>'
-                f'<text x="{x+38}" y="33" font-family="{FONT}" font-size="13" font-weight="600" fill="#a8a8a8">{e(label)}</text>')
+                f'<g transform="translate({x} 12) scale(0.25)">{icon(name, color)}</g>'
+                f'<text x="{x+42}" y="33" font-family="{FONT}" font-size="13" font-weight="600" fill="#a8a8a8">{e(label)}</text>')
         return "".join(out)
 
     body = f'''
