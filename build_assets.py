@@ -156,11 +156,12 @@ def activity():
 </g>''', 690, 66)
 
 
-OUT.mkdir(exist_ok=True)
-header()
-for n, l in [("dev", "Development"), ("activity", "Activity"), ("contact", "Contact")]:
-    section(n, l)
-tech()
-for c in CONFIG["cards"]:
-    card(*c)
-print("ok")
+if __name__ == "__main__":
+    OUT.mkdir(exist_ok=True)
+    header()
+    for n, l in [("dev", "Development"), ("activity", "Activity"), ("contact", "Contact")]:
+        section(n, l)
+    tech()
+    for c in CONFIG["cards"]:
+        card(*c)
+    print("ok")
