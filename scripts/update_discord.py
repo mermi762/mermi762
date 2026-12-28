@@ -21,6 +21,11 @@ def get(url, binary=False):
     return data if binary else json.loads(data)
 
 
+def name_font():
+    f = OUT.parent.parent / "fonts" / "NewRocker.ttf"
+    return "@font-face{font-family:'New Rocker';src:url(data:font/ttf;base64," + base64.b64encode(f.read_bytes()).decode() + ")}"
+
+
 def clip(s, n):
     return s if len(s) <= n else s[: n - 1] + "…"
 
@@ -55,11 +60,13 @@ def render(d):
         raw = get(f"https://cdn.discordapp.com/avatars/{u['id']}/{u['avatar']}.png?size=128", binary=True)
         avatar = base64.b64encode(raw).decode()
     title, sub, sub_color = describe(d)
+    cols = (u.get("display_name_styles") or {}).get("colors") or []
+    name_color = f"#{cols[0]:06x}" if cols else "#e6e6e6"
     art = ""
     sp = d.get("spotify") if d.get("listening_to_spotify") else None
     if sp and sp.get("album_art_url"):
         try:
-            art = base64.b64encode(get(sp["album_art_url"], binary=True)).decode()
+            art = base64.b64encode(get(sp["album_art_url"].replace("ab67616d0000b273", "ab67616d00004851"), binary=True)).decode()
         except Exception:
             art = ""
     right = (f'<clipPath id="al"><rect x="630" y="13" width="40" height="40" rx="6"/></clipPath>'
@@ -68,11 +75,11 @@ def render(d):
     img = (f'<image href="data:image/png;base64,{avatar}" x="16" y="14" width="38" height="38" clip-path="url(#av)"/>'
            if avatar else '<circle cx="35" cy="33" r="19" fill="#5865f2"/>')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="690" height="66" viewBox="0 0 690 66">
-<defs><clipPath id="av"><circle cx="35" cy="33" r="19"/></clipPath></defs>
+<defs><style>{name_font()}</style><clipPath id="av"><circle cx="35" cy="33" r="19"/></clipPath></defs>
 <rect x="0.5" y="0.5" width="689" height="65" rx="10" fill="#161616" stroke="#2a2a2a"/>
 {img}
 <circle cx="50" cy="48" r="7" fill="#161616"/><circle cx="50" cy="48" r="5" fill="{COLORS[status]}"/>
-<text x="68" y="29" font-family="{FONT}" font-size="14" font-weight="700" fill="#e6e6e6">{e(clip(name, 30))}<tspan font-weight="400" fill="#7d7d7d" font-size="12">  @{e(u["username"])}</tspan></text>
+<text x="68" y="30" font-family="'New Rocker', {FONT}" font-size="17" fill="{name_color}">{e(clip(name, 30))}<tspan font-family="{FONT}" font-weight="400" fill="#7d7d7d" font-size="12">  @{e(u["username"])}</tspan></text>
 <text x="68" y="48" font-family="{FONT}" font-size="12" fill="{sub_color}">{e(clip(title, 40))}<tspan fill="#8a8a8a">  ·  {e(clip(sub, 60))}</tspan></text>
 {right}
 <g transform="translate(655 33)" fill="none" display="{'none' if art else 'inline'}" stroke="#cfcfcf" stroke-width="2.4" stroke-linecap="round">

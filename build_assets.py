@@ -6,16 +6,16 @@ from pathlib import Path
 from xml.sax.saxutils import escape as e
 
 CONFIG = {
-    "name": "mermi",
+    "name": "Mermi",
     "title": "Software Developer",
     "tagline": "Building clean, fast and reliable software.",
     "initial": "m",
-    "tech": [  # (etiket, icons/ dosya adı, boyama rengi; None = ikonun kendi renkleri)
+    "tech": [  # (etiket, icons/ dosya adı, renk) - şablondaki sıra ve renkler
         ("HTML", "html5", "#E34F26"), ("CSS", "css3", "#1572B6"),
-        ("JavaScript", "javascript", "#F7DF1E"), ("TypeScript", "typescript", "#3178C6"),
-        ("Node.js", "nodejs", "#339933"), ("Python", "python", None),
-        ("React", "react", None), ("Docker", "docker", "#2496ED"),
-        ("Git", "git", None),
+        ("JavaScript", "javascript", "#F7DF1E"), ("Node.js", "nodejs", "#339933"),
+        ("Python", "python", "#3776AB"), ("PHP", "php", "#777BB4"),
+        ("MySQL", "mysql", "#4479A1"), ("MongoDB", "mongodb", "#47A248"),
+        ("JSON", "json", "#FFFFFF"), ("Bootstrap", "bootstrap", "#7952B3"),
     ],
     "cards": [  # dosya, başlık, alt metin, simge harfi, vurgu rengi
         ("github", "GitHub", "Follow me on GitHub!", "G", "#e6edf3"),
@@ -41,9 +41,17 @@ def discord_avatar():
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "profile-readme"}), timeout=15) as r:
                 return r.read()
         u = json.loads(get(f"https://api.lanyard.rest/v1/users/{DISCORD_ID}"))["data"]["discord_user"]
+        cols = (u.get("display_name_styles") or {}).get("colors") or []
+        if cols:
+            CONFIG["name_color"] = f"#{cols[0]:06x}"
         return base64.b64encode(get(f"https://cdn.discordapp.com/avatars/{u['id']}/{u['avatar']}.png?size=256")).decode()
     except Exception:
         return None
+
+
+def name_font():
+    f = Path(__file__).parent / "fonts" / "NewRocker.ttf"
+    return "@font-face{font-family:'New Rocker';src:url(data:font/ttf;base64," + base64.b64encode(f.read_bytes()).decode() + ")}"
 
 
 def header():
@@ -54,8 +62,9 @@ def header():
             f'<text x="647" y="183" text-anchor="middle" font-family="{FONT}" font-size="76" font-weight="700" fill="#dfe6f5">{e(c["initial"])}</text>')
     body = f'''
 <defs>
+  <style>{name_font()}</style>
   <filter id="cl" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="5" seed="7"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="5" seed="7"><animate attributeName="baseFrequency" dur="24s" repeatCount="indefinite" values="0.006 0.012;0.0075 0.010;0.006 0.012"/></feTurbulence>
     <feColorMatrix values="0 0 0 0 0.75  0 0 0 0 0.75  0 0 0 0 0.78  0 0 0 1.6 -0.55"/>
   </filter>
   <linearGradient id="fd" x1="0" y1="0" x2="0" y2="1">
@@ -67,7 +76,7 @@ def header():
 </defs>
 <rect width="860" height="300" fill="#141414"/>
 <rect width="860" height="300" filter="url(#cl)" mask="url(#m)" opacity="0.55"/>
-<text x="72" y="148" font-family="{FONT}" font-size="46" font-weight="800" fill="#f2f2f2" letter-spacing="-1">{e(c["name"])}</text>
+<text x="72" y="148" font-family="'New Rocker', {FONT}" font-size="54" fill="{c.get("name_color", "#f2f2f2")}">{e(c["name"])}</text>
 <text x="72" y="178" font-family="{FONT}" font-size="14" fill="#8a8a8a">{e(c["title"])}</text>
 <text x="72" y="210" font-family="{FONT}" font-size="14" fill="#b5b5b5">{e(c["tagline"])}</text>
 <circle cx="647" cy="157" r="79" fill="none" stroke="#2c2c2c" stroke-width="2"/>
@@ -101,8 +110,8 @@ def tech():
         for i, (label, name, color) in enumerate(items):
             x = offset + i * step
             out.append(
-                f'<g transform="translate({x} 12) scale(0.25)">{icon(name, color)}</g>'
-                f'<text x="{x+42}" y="33" font-family="{FONT}" font-size="13" font-weight="600" fill="#a8a8a8">{e(label)}</text>')
+                f'<g transform="translate({x} 14) scale(0.0273)">{icon(name, color)}</g>'
+                f'<text x="{x+40}" y="34" font-family="{FONT}" font-size="13" font-weight="600" fill="#a8a8a8">{e(label)}</text>')
         return "".join(out)
 
     body = f'''

@@ -8,9 +8,5 @@
 
 <img src="assets/sec-contact.svg" width="100%" alt="Contact">
 
-<table>
-  <tr>
-    <td><a href="https://github.com/mermi762"><img src="assets/card-github.svg" alt="GitHub"></a></td>
-    <td><a href="https://discord.com/users/1520788737452277872"><img src="assets/card-discord.svg" alt="Discord"></a></td>
-  </tr>
-</table>
+<a href="https://github.com/mermi762"><img src="assets/card-github.svg" width="49.5%" alt="GitHub"></a>
+<a href="https://discord.com/users/1520788737452277872"><img src="assets/card-discord.svg" width="49.5%" alt="Discord"></a>
