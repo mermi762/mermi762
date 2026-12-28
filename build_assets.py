@@ -19,8 +19,6 @@ CONFIG = {
     ],
     "cards": [  # dosya, başlık, alt metin, simge harfi, vurgu rengi
         ("github", "GitHub", "Follow me on GitHub!", "G", "#e6edf3"),
-        ("email", "Email", "Send me an email!", "@", "#e6edf3"),
-        ("linkedin", "LinkedIn", "Let's connect on LinkedIn!", "in", "#58a6ff"),
         ("discord", "Discord", "Add me on Discord!", "D", "#8b9dff"),
     ],
     "activity": ("Currently building", "side projects", "C"),
@@ -141,10 +139,9 @@ def activity():
 
 OUT.mkdir(exist_ok=True)
 header()
-for n, l in [("dev", "Development"), ("activity", "Activity"), ("contact", "Contact"), ("projects", "Projects")]:
+for n, l in [("dev", "Development"), ("activity", "Activity"), ("contact", "Contact")]:
     section(n, l)
 tech()
 for c in CONFIG["cards"]:
     card(*c)
-activity()
 print("ok")
