@@ -2,6 +2,7 @@
 Kullanım: python build_box.py  (avatar / isim rengi değişince yeniden çalıştır)"""
 import base64
 import json
+import re
 import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape as e
@@ -49,13 +50,17 @@ def strip(y):
             f'{group(0)}{group(total)}{group(total*2)}</g></g>')
 
 
-def contact_card(x, y, title, sub, glyph, color):
+def logo_path(name):
+    """icons/<name>.svg (simple-icons, 24x24) içindeki path d değeri."""
+    return re.search(r'<path d="([^"]+)"', (Path(__file__).parent / "icons" / f"{name}.svg").read_text(encoding="utf-8")).group(1)
+
+
+def contact_card(x, y, title, sub, logo, color):
     return (f'<svg x="{x}" y="{y}" width="385" height="75" viewBox="0 0 340 66">'
             f'<rect x="0.5" y="0.5" width="339" height="65" rx="10" fill="{CARD}" stroke="{LINE}"/>'
             f'<text x="16" y="29" font-family="{FONT}" font-size="14" font-weight="700" fill="#e6e6e6">{e(title)}</text>'
             f'<text x="16" y="49" font-family="{FONT}" font-size="12" fill="#9a9a9a">{e(sub)}</text>'
-            f'<circle cx="304" cy="33" r="14" fill="none" stroke="{color}" stroke-opacity="0.55"/>'
-            f'<text x="304" y="38" text-anchor="middle" font-family="{FONT}" font-size="13" font-weight="700" fill="{color}">{e(glyph)}</text></svg>')
+            f'<path transform="translate(290 19) scale(1.17)" fill="{color}" d="{logo_path(logo)}"/></svg>')
 
 
 def main():
@@ -83,8 +88,8 @@ def main():
 <circle cx="703" cy="212" r="15" fill="{BOX}"/><circle cx="703" cy="212" r="9" fill="#3fb950"><animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/></circle>
 {label(336, "Development")}{strip(362)}{label(452, "Activity")}'''
     contact = label(588, "Contact") + "".join(contact_card(x, 614, *c) for x, c in [
-        (40, ("GitHub", "Follow me on GitHub!", "G", "#e6edf3")),
-        (435, ("Discord", "Add me on Discord!", "D", "#8b9dff"))])
+        (40, ("GitHub", "Follow me on GitHub!", "github", "#e6edf3")),
+        (435, ("Discord", "Add me on Discord!", "discord", "#5865f2"))])
     OUT.write_text("// build_box.py tarafından üretildi\nmodule.exports = " + json.dumps({"top": top, "contact": contact, "W": W, "H": H}) + ";\n", encoding="utf-8")
     print("ok", OUT.stat().st_size)
 
