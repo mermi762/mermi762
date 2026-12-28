@@ -74,8 +74,10 @@ def header():
   <mask id="m"><rect width="860" height="300" fill="url(#fd)"/></mask>
   <radialGradient id="av" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#3b4a6b"/><stop offset="1" stop-color="#12161f"/></radialGradient>
 </defs>
-<rect width="860" height="300" fill="#141414"/>
-<rect width="860" height="300" filter="url(#cl)" mask="url(#m)" opacity="0.55"/>
+<clipPath id="rc"><rect x="0.5" y="0.5" width="859" height="299" rx="12"/></clipPath>
+<g clip-path="url(#rc)"><rect width="860" height="300" fill="#1c1c1c"/>
+<rect width="860" height="300" filter="url(#cl)" mask="url(#m)" opacity="0.5"/></g>
+<rect x="0.5" y="0.5" width="859" height="299" rx="12" fill="none" stroke="#2d2d2d"/>
 <text x="72" y="148" font-family="'New Rocker', {FONT}" font-size="54" fill="{c.get("name_color", "#f2f2f2")}">{e(c["name"])}</text>
 <text x="72" y="178" font-family="{FONT}" font-size="14" fill="#8a8a8a">{e(c["title"])}</text>
 <text x="72" y="210" font-family="{FONT}" font-size="14" fill="#b5b5b5">{e(c["tagline"])}</text>
@@ -121,6 +123,7 @@ def tech():
   </linearGradient>
   <mask id="em"><rect width="690" height="56" fill="url(#ef)"/></mask>
 </defs>
+<rect x="0.5" y="0.5" width="689" height="55" rx="10" fill="#1c1c1c" stroke="#2d2d2d"/>
 <g mask="url(#em)"><g>
   <animateTransform attributeName="transform" type="translate" from="0 0" to="-{total} 0" dur="{len(items)*3}s" repeatCount="indefinite"/>
   {group(0)}{group(total)}{group(total*2)}
@@ -130,7 +133,7 @@ def tech():
 
 def card(fname, title, sub, glyph, color):
     write(f"card-{fname}.svg", f'''
-<rect x="0.5" y="0.5" width="339" height="65" rx="10" fill="#161616" stroke="#2a2a2a"/>
+<rect x="0.5" y="0.5" width="339" height="65" rx="10" fill="#1c1c1c" stroke="#2d2d2d"/>
 <text x="16" y="29" font-family="{FONT}" font-size="14" font-weight="700" fill="#e6e6e6">{e(title)}</text>
 <text x="16" y="49" font-family="{FONT}" font-size="12" fill="#9a9a9a">{e(sub)}</text>
 <circle cx="304" cy="33" r="14" fill="none" stroke="{color}" stroke-opacity="0.55"/>

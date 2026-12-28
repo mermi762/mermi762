@@ -12,8 +12,10 @@
   <mask id="m"><rect width="860" height="300" fill="url(#fd)"/></mask>
   <radialGradient id="av" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#3b4a6b"/><stop offset="1" stop-color="#12161f"/></radialGradient>
 </defs>
-<rect width="860" height="300" fill="#141414"/>
-<rect width="860" height="300" filter="url(#cl)" mask="url(#m)" opacity="0.55"/>
+<clipPath id="rc"><rect x="0.5" y="0.5" width="859" height="299" rx="12"/></clipPath>
+<g clip-path="url(#rc)"><rect width="860" height="300" fill="#1c1c1c"/>
+<rect width="860" height="300" filter="url(#cl)" mask="url(#m)" opacity="0.5"/></g>
+<rect x="0.5" y="0.5" width="859" height="299" rx="12" fill="none" stroke="#2d2d2d"/>
 <text x="72" y="148" font-family="'New Rocker', Segoe UI, Helvetica, Arial, sans-serif" font-size="54" fill="#ff0004">Mermi</text>
 <text x="72" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#8a8a8a">Software Developer</text>
 <text x="72" y="210" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#b5b5b5">Building clean, fast and reliable software.</text>
